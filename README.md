@@ -8,7 +8,7 @@ For each target it:
 2. Checks whether HTTP redirects to HTTPS, and how
 3. Audits 8 security headers and prints the **risk and impact** of each missing one
 
-Everything is written to one report file (colors in the terminal, plain text in the file).
+Optionally everything is written to one report file (colors in the terminal, plain text in the file). In interactive mode the tool asks whether to save, then for a directory and file name with defaults prefilled; press **Tab** in the directory field to complete folder names.
 
 ## Requirements
 
@@ -32,7 +32,8 @@ Everything is written to one report file (colors in the terminal, plain text in 
 | `-d, --domain NAME[:PORT]` | Target domain |
 | `-i, --ip ADDR[:PORT]` | Target IP (IPv6 needs brackets with a port: `[::1]:8443`) |
 | `-p, --port PORT` | Default port for targets without their own |
-| `-o, --output FILE` | Report file (default `raw/headers/<target>_headers_report.txt`) |
+| `-o, --output FILE` | Save the report to FILE without asking (suggested default `raw/headers/<target>_headers_report.txt`) |
+| `--no-save` | Do not save a report and do not ask |
 | `-L, --follow` | Audit the final page after following redirects |
 | `-t, --timeout SEC` | Request timeout (default 10) |
 | `-k, --insecure` | Ignore TLS errors (always on for IP targets) |
